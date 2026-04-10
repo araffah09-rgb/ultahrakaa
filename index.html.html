@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Indie Flower', cursive;
+  background: #fcb7c7;
+  overflow: hidden;
+  text-align: center;
+  color: #444;
+}
+
+.container {
+  position: absolute;
+  width: 100%;
+  top: 40%;
+  transform: translateY(-50%);
+}
+
+.hidden { display: none; }
+
+.fade { animation: fadeIn 2s ease; }
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.envelope {
+  font-size: 80px;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+}
+
+.paper {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  width: 80%;
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+button {
+  margin: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  font-family: 'Indie Flower', cursive;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-yes { background: #b8f2c2; } /* hijau pastel */
+.btn-no { background: #ffe0e6; }  /* pink soft */
+
+.big { font-size: 30px; }
+.small { font-size: 14px; }
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1 -->
+<div class="container" id="scene1">
+  <h1 class="fade">Hey broo... 👀</h1>
+</div>
+
+<!-- SCENE 2 -->
+<div class="container hidden" id="scene2">
+  <h2>You’ve got</h2>
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <p class="small">(serius, bukan spam 😌)</p>
+</div>
+
+<!-- SURAT -->
+<div class="paper hidden" id="paper">
+  <p id="text"></p>
+  <button onclick="closeLetter()">Lanjut 👉</button>
+</div>
+
+<!-- SCENE 4 -->
+<div class="container hidden" id="scene4">
+  <h2>Masih inget dinda kan? 😏</h2>
+</div>
+
+<!-- SCENE 5 -->
+<div class="container hidden" id="scene5">
+  <h2>Ayo kita ketemuan!</h2>
+  <button class="btn-yes" onclick="jawab('yes')">✅ Mau</button>
+  <button class="btn-no" onclick="jawab('no')">❌ Tidak</button>
+</div>
+
+<!-- RESPONSE -->
+<div class="container hidden" id="scene6">
+  <p id="response"></p>
+  <button onclick="ending()">Next ✨</button>
+</div>
+
+<!-- ENDING -->
+<div class="container hidden" id="scene7">
+  <h1 class="big">And the last Happy Birthday brooo✨</h1>
+  <p>Always Happy,Healty,smiling,and Humble😊😊</p>
+  <p>   </p>
+  <p>   </p>
+  <p>   </p>
+  <p>   </p>
+
+
+
+  
+  <p><i> Semoga suka ya sama hasil karyanya wkwkwk</i></p>
+</div>
+
+<script>
+
+// TRANSISI AWAL
+setTimeout(()=>{
+  scene1.classList.add("hidden");
+  scene2.classList.remove("hidden");
+},3000);
+
+// BUKA SURAT
+function openLetter(){
+  paper.classList.remove("hidden");
+  typeText();
+}
+
+// TEXT KAMU (TETAP)
+let message = `haiii kaa, selamat ulang tahun yaa🎂
+
+duhh bingung mau bilang apa, nanti terlalu template takutnya hehehe 😅😅
+selamat ulang tahun ya kaaaaa, semoga Tuhan melindungi kamu,
+serta tercapai semua angan dan cita-citamu.
+mudah-mudahan diberi umur panjang,
+sehat selama-lamanya 😊😊
+
+dan yang paling utama, ibadah dan kesehatannya selalu dijaga,
+serta hal-hal baik selalu ada untuk raka,
+dan dikelilingi orang yang baik dan tulus ke raka ☺☺`;
+
+let i = 0;
+function typeText(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, 30);
+  }
+}
+
+// LANJUT
+function closeLetter(){
+  paper.classList.add("hidden");
+  scene2.classList.add("hidden");
+  scene4.classList.remove("hidden");
+
+  setTimeout(()=>{
+    scene4.classList.add("hidden");
+    scene5.classList.remove("hidden");
+  },3000);
+}
+
+// PILIHAN
+function jawab(p){
+  scene5.classList.add("hidden");
+  scene6.classList.remove("hidden");
+
+  if(p === "yes"){
+    response.innerHTML = "Nah gitu dong 😆<br>Ayooo kita ketemuu !!";
+  } else {
+    response.innerHTML = "Yahh… ❌ nih ya 😌<br>atau pura-pura jual mahal? 😏";
+  }
+}
+
+// ENDING
+function ending(){
+  scene6.classList.add("hidden");
+  scene7.classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
